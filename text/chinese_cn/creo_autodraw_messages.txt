@@ -1,0 +1,12 @@
+AutoDrawingMenuLabel
+自动出图
+#
+#
+CreateGbDrawingLabel
+一键生成工程图
+#
+#
+CreateGbDrawingHelp
+创建同名工程图并自动放置国标三视图
+#
+#
