@@ -97,11 +97,12 @@ double GetConfiguredBaseScale()
     const DWORD valueLength = GetEnvironmentVariableW(L"CREO_AUTODRAW_SCALE", buffer, static_cast<DWORD>(_countof(buffer)));
     if (valueLength == 0 || valueLength >= _countof(buffer))
     {
-        return PRO_DRAWING_SCALE_DEFAULT;
+        // scale <= 0 时 ProDrawingGeneralviewCreate 使用工程图默认比例
+        return 0.0;
     }
 
     const double scale = _wtof(buffer);
-    return scale > 0.0 ? scale : PRO_DRAWING_SCALE_DEFAULT;
+    return scale > 0.0 ? scale : 0.0;
 }
 
 void InitializeIdentityMatrix(ProMatrix matrix)
